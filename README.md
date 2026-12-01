@@ -1,75 +1,83 @@
-# React + TypeScript + Vite
+# ▲ DevJobs
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A remote jobs board built with React and TypeScript. Search thousands of remote roles, filter by seniority, save your favorites, and apply in one click.
 
-Currently, two official plugins are available:
+**[Live demo → devjobs-react-ten.vercel.app](https://devjobs-react-ten.vercel.app)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+<!-- Add a screenshot: save it as docs/screenshot.png, then uncomment the line below -->
+<!-- ![DevJobs screenshot](docs/screenshot.png) -->
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Search** jobs by keyword, with debounced input
+- **Filter** by seniority level
+- **Load more** pagination
+- **Job details** page with the full, sanitized description
+- **Saved jobs** stored in `localStorage`, with a live counter in the navbar
+- **Responsive** layout, from phone to desktop
+- Minimal monochrome design inspired by the Vercel design system
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Area | Tools |
+| --- | --- |
+| Framework | React, TypeScript, Vite |
+| Routing | React Router |
+| UI | React Bootstrap with custom CSS |
+| Security | DOMPurify (job descriptions arrive as HTML) |
+| Hosting | Vercel |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Requires Node.js 18 or later.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/<your-username>/devjobs-react.git
+cd devjobs-react
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Then open http://localhost:5173.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Other scripts:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build     # type-check and build for production
+npm run preview   # preview the production build locally
+```
+
+## Project structure
 
 ```
+src/
+├── Component/    # Navbar, Hero, JobCard, Footer
+├── pages/        # Home, Jobs, JobDetails, Saved, About, NotFound
+├── hooks/        # useJobs, useDebounce, useLocalStorage
+├── context/      # FavoritesContext
+├── styles/       # global.css + one stylesheet per component or page
+├── types/        # Job and API response types
+└── utils/        # formatSalary
+```
+
+## How the API is called
+
+The Himalayas API does not send CORS headers, so the browser cannot call it directly. The app calls `/api/jobs/...` on its own origin, and that path is proxied to Himalayas:
+
+- **Development:** the proxy is configured in `vite.config.ts`.
+- **Production:** rewrites in `vercel.json` do the same job, and also send every other path to `index.html` so React Router works on refresh.
+
+## Data source
+
+Job listings are provided by [Himalayas](https://himalayas.app) through their free [Remote Jobs API](https://himalayas.app/docs/remote-jobs-api). Every Apply button opens the job's page on Himalayas.
+
+## Roadmap
+
+- [ ] Keep search and filters in the URL, so results are shareable
+- [ ] More filters: employment type and country
+- [ ] Serverless function with an API key for higher rate limits
+- [ ] Dark mode
+
+## Author
+
+Built by **<your-name>**. [GitHub](https://github.com/<your-username>) · [LinkedIn](https://www.linkedin.com/in/<your-profile>)
