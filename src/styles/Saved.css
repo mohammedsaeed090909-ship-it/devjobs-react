@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Saved — page header with count, empty state, results grid
+   ========================================================================== */
+
+.saved__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.saved__title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: var(--ink);
+}
+
+/* Count stamp: "3 SAVED" */
+.saved__count {
+  margin: 0;
+}
+
+/* ---------- Empty state ---------- */
+
+.saved__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 480px;
+  padding: 24px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--ring);
+}
+
+.saved__empty-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.saved__empty .btn {
+  padding: 10px 20px;
+}

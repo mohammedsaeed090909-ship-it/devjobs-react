@@ -1,0 +1,126 @@
+/* ==========================================================================
+   JobCard — bordered card: hairline ring, 6px radius, 16px padding
+   ========================================================================== */
+
+.job-card {
+  transition: box-shadow 0.15s ease;
+}
+
+.job-card:hover {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16), 0 0 0 2px var(--canvas);
+}
+
+.job-card .card-body {
+  padding: 16px;
+}
+
+/* ---------- Header: logo + company + save ---------- */
+
+.job-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.job-card__logo {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--ring-subtle);
+}
+
+.job-card__company {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Save button (monochrome heart) ---------- */
+
+.job-card__save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0;
+  color: var(--ink-3);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.job-card__save:hover {
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+.job-card__save[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.job-card__save svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Title + location ---------- */
+
+.job-card__title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.job-card__location {
+  margin: 0 0 12px;
+}
+
+/* ---------- Excerpt (clamped to 3 lines) ---------- */
+
+.job-card__excerpt {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- Tags ---------- */
+
+.job-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+/* ---------- Salary ---------- */
+
+.job-card__salary {
+  margin-bottom: 16px;
+  font-size: 13px;
+  line-height: 1.54;
+}
+
+/* ---------- Actions ---------- */
+
+.job-card__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}

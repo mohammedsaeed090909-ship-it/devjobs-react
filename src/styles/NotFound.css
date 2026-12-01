@@ -1,0 +1,50 @@
+/* ==========================================================================
+   NotFound — oversized 404, terminal-style error line, two actions
+   ========================================================================== */
+
+.not-found {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ---------- Terminal-style error line ---------- */
+
+.not-found__code {
+  margin-bottom: 16px;
+}
+
+.not-found__code::before {
+  content: "▲ ";
+}
+
+/* ---------- Oversized 404 ---------- */
+
+.not-found__title {
+  margin: 0 0 16px;
+  font-size: clamp(4rem, 16vw, 9rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: var(--ink);
+}
+
+.not-found__text {
+  max-width: 480px;
+  margin: 0 0 32px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* ---------- Actions ---------- */
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.not-found__actions .btn {
+  padding: 10px 20px;
+}

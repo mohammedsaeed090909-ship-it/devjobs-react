@@ -1,0 +1,190 @@
+/* ==========================================================================
+   JobDetails — single column (720px): header, meta list, description body
+   ========================================================================== */
+
+.job-details {
+  max-width: 720px;
+}
+
+/* ---------- Back link ---------- */
+
+.job-details__back {
+  display: inline-block;
+  margin-bottom: 32px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.071em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  text-decoration: none;
+}
+.job-details__back:hover {
+  color: var(--ink);
+}
+
+/* ---------- Header: logo + title + company ---------- */
+
+.job-details__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.job-details__logo {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--ring-subtle);
+}
+
+.job-details__title {
+  margin: 0 0 4px;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+/* ---------- Tags ---------- */
+
+.job-details__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+/* ---------- Facts: label / value rows ---------- */
+
+.job-details__facts {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px 16px;
+  margin: 0 0 32px;
+  padding: 16px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--ring);
+}
+
+.job-details__facts dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.071em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  line-height: 1.7;
+}
+
+.job-details__facts dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* ---------- CTA ---------- */
+
+.job-details__cta {
+  margin-bottom: 64px;
+}
+
+.job-details__cta .btn {
+  padding: 10px 20px;
+}
+
+/* ---------- Description (sanitized HTML from the API) ---------- */
+
+.job-details__section-title {
+  margin: 0 0 16px;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+}
+
+.job-details__body {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.job-details__body h1,
+.job-details__body h2,
+.job-details__body h3,
+.job-details__body h4 {
+  margin: 32px 0 12px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.job-details__body p {
+  margin: 0 0 16px;
+}
+
+.job-details__body ul,
+.job-details__body ol {
+  margin: 0 0 16px;
+  padding-left: 20px;
+}
+
+.job-details__body li {
+  margin-bottom: 6px;
+}
+
+.job-details__body a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.job-details__body strong,
+.job-details__body b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.job-details__body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.job-details__body pre,
+.job-details__body code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.job-details__body pre {
+  padding: 16px;
+  overflow-x: auto;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--ring-subtle);
+}
+
+/* ---------- Not found ---------- */
+
+.job-details__missing .alert {
+  margin-bottom: 16px;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 575.98px) {
+  .job-details__facts {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .job-details__facts dd {
+    margin-bottom: 12px;
+  }
+}

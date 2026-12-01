@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/jobs/search",
+      "destination": "https://himalayas.app/jobs/api/search"
+    },
+    {
+      "source": "/api/jobs",
+      "destination": "https://himalayas.app/jobs/api"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

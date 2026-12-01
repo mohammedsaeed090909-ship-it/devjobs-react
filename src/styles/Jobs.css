@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Jobs — page header, filter bar, results grid, load more
+   ========================================================================== */
+
+.jobs__header {
+  margin-bottom: 32px;
+}
+
+.jobs__title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: var(--ink);
+}
+
+/* ---------- Filter bar ---------- */
+
+.jobs__filters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+@media (min-width: 768px) {
+  .jobs__filters {
+    grid-template-columns: 1fr 220px;
+  }
+}
+
+.jobs__filters .form-control,
+.jobs__filters .form-select {
+  padding: 10px 14px;
+}
+
+/* ---------- Loading / empty states ---------- */
+
+.jobs__status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.071em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.jobs__loader {
+  font-size: 12px;
+  line-height: 1;
+  animation: jobs-pulse 1s ease-in-out infinite;
+}
+
+@keyframes jobs-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jobs__loader { animation: none; }
+}
+
+.jobs__empty {
+  margin: 0;
+}
+
+/* ---------- Load more ---------- */
+
+.jobs__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.jobs__more .btn {
+  min-width: 160px;
+  padding: 10px 20px;
+}
